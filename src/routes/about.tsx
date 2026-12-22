@@ -36,7 +36,7 @@ function About() {
       {/* 2. Leadership */}
       <section className="border-y border-line bg-panel">
         <div className="shell section">
-          <Heading eyebrow={leadership.eyebrow} title={leadership.heading} />
+          <Heading eyebrow="" title={leadership.heading} />
           <ul className="mt-14 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
             {leadership.people.map((p, i) => (
               <li
