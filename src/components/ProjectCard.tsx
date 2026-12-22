@@ -19,7 +19,7 @@ const projectImages: Record<string, string> = {
   "Fakeeh University Hospital": fakeeh,
   "Masar Destination": masar,
   "Sharjah International Airport Expansion": sharjah,
-  "Al Ain Consulting Engineers (ACE)": ace,
+  // "Al Ain Consulting Engineers (ACE)": ace,
   "Abu Dhabi & Al Ain Schools": schools,
   "Abu Dhabi City Municipality – Public Markets": markets,
   "Dr. Mohammad Alfagih Hospital": alfagih,
