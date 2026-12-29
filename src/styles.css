@@ -391,6 +391,17 @@
   .hero-marquee {
     animation: marquee 60s linear infinite;
   }
+  .logo-marquee-track {
+    animation: logo-marquee 48s linear infinite;
+  }
+  .logo-marquee-reverse .logo-marquee-track {
+    animation-direction: reverse;
+    animation-duration: 40s;
+  }
+  .logo-marquee:hover .logo-marquee-track,
+  .logo-marquee:focus-within .logo-marquee-track {
+    animation-play-state: paused;
+  }
   @keyframes wipe {
     from {
       clip-path: inset(0 0 0 100%);
@@ -412,12 +423,31 @@
       transform: translateX(-50%);
     }
   }
+  @keyframes logo-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .reveal,
     .hero-wipe,
     .hero-kenburns,
     .hero-marquee {
       animation: none;
+    }
+    .logo-marquee-track {
+      animation: none;
+      width: 100%;
+      transform: none;
+    }
+    .logo-marquee-copy {
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-right: 0;
+    }
+    .logo-marquee-copy[aria-hidden="true"] {
+      display: none;
     }
     html {
       scroll-behavior: auto;

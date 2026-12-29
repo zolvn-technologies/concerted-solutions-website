@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import heroBg from "@/assets/hero3.png";
 import { ProjectCard } from "@/components/ProjectCard";
+import { LogoMarquee } from "@/components/logo-marquee";
 import {
   CTA,
   ClosingBand,
@@ -11,7 +12,19 @@ import {
   SolutionTile,
   Timeline,
 } from "@/components/site";
-import { home, lifecycle, pageMeta, philosophy, projects, solutions, stats } from "@/lib/content";
+import {
+  about,
+  clientLogos,
+  home,
+  lifecycle,
+  pageMeta,
+  philosophy,
+  projects,
+  solutions,
+  stats,
+  technologies,
+  technologyPage,
+} from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => pageMeta(home.metaTitle, home.metaDescription),
@@ -78,7 +91,7 @@ function Home() {
         </div>
 
         {/* Lifecycle ticker */}
-        <div className="overflow-hidden border-y border-line bg-panel">
+        {/* <div className="overflow-hidden border-y border-line bg-panel">
           <div aria-hidden className="hero-marquee flex w-max">
             {[0, 1].map((k) => (
               <ul key={k} className="flex shrink-0">
@@ -95,7 +108,27 @@ function Home() {
             ))}
           </div>
           <p className="sr-only">{lifecycle.join(", ")}</p>
+        </div> */}
+             {/* 6. Our Clients */}
+      <section className=" bg-night">
+        <div className="shell  pb-8">
+          {/* <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Heading eyebrow={about.clients.eyebrow} title={about.clients.heading} />
+            </div>
+            <p className="type-body-lg lg:col-span-5">{about.clients.text}</p>
+          </div> */}
         </div>
+        <LogoMarquee items={clientLogos} label={about.clients.eyebrow} />
+      </section>
+
+      {/* 7. Partners & Platforms */}
+      <section className=" bg-night">
+        <div className="shell  pb-8">
+          {/* <Heading eyebrow={technologyPage.subline} title={technologyPage.heading} /> */}
+        </div>
+        <LogoMarquee items={technologies} label={technologyPage.heading} reverse />
+      </section>
       </section>
 
       {/* 2. Introduction */}
@@ -166,13 +199,34 @@ function Home() {
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {featured.map((p) => (
-              <ProjectCard key={p.name} p={p} compact />
+              <ProjectCard key={p?.name} p={p} compact />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. Closing */}
+      {/* 6. Our Clients */}
+      {/* <section className="border-b border-line bg-night">
+        <div className="shell  pb-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Heading eyebrow={about.clients.eyebrow} title={about.clients.heading} />
+            </div>
+            <p className="type-body-lg lg:col-span-5">{about.clients.text}</p>
+          </div>
+        </div>
+        <LogoMarquee items={clientLogos} label={about.clients.eyebrow} />
+      </section> */}
+
+      {/* 7. Partners & Platforms */}
+      {/* <section className="border-b border-line bg-panel">
+        <div className="shell  pb-8">
+          <Heading eyebrow={technologyPage.subline} title={technologyPage.heading} />
+        </div>
+        <LogoMarquee items={technologies} label={technologyPage.heading} reverse />
+      </section> */}
+
+      {/* 8. Closing */}
       <ClosingBand />
     </>
   );

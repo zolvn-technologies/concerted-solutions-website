@@ -403,6 +403,7 @@ export function PageHero({
   text,
   children,
   aside,
+  titleClassName = "",
 }: {
   eyebrow?: ReactNode;
   title: string;
@@ -411,6 +412,7 @@ export function PageHero({
   children?: ReactNode;
   /** Visual for the right-hand column on large screens; replaces the diamond cluster. */
   aside?: ReactNode;
+  titleClassName?: string;
 }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-night">
@@ -426,7 +428,7 @@ export function PageHero({
       >
         <div className={aside ? "max-w-4xl lg:col-span-7" : "max-w-4xl"}>
           {eyebrow && <div className="reveal eyebrow">{eyebrow}</div>}
-          <h1 className="reveal type-h1 mt-6">{title}</h1>
+          <h1 className={`reveal type-h1 mt-6 ${titleClassName}`}>{title}</h1>
           {sub && <p className="reveal type-h4 mt-6 text-mist">{sub}</p>}
           <DiamondAccent className="reveal mt-8" />
           {text && <p className="reveal type-body-lg mt-8 max-w-2xl">{text}</p>}

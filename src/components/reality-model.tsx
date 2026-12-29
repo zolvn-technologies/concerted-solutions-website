@@ -10,21 +10,21 @@ import { useEffect, useRef } from "react";
  * who prefer reduced motion.
  */
 
-export type ModelVariant = "tower" | "city" | "factory" | "terrain" | "racks";
+export type ModelVariant = "tower" | "city" | "factory" | "terrain" | "racks" | "project";
 
 const variantBySlug: Record<string, ModelVariant> = {
   "strategic-advisory": "city",
   "digital-engineering-bim": "tower",
   "reality-capture": "tower",
   "geospatial-intelligence": "terrain",
-  "project-cost-information-management": "tower",
-  "systems-data-integration": "city",
-  "digital-twins": "tower",
-  "asset-management": "factory",
-  "smart-cities": "city",
-  "smart-factories": "factory",
-  "analytics-ai-automation": "city",
-  "high-performance-computing": "racks",
+  "project-cost-information-management": "project",
+  "systems-data-integration": "project",
+  "digital-twins": "project",
+  "asset-management": "project",
+  "smart-cities": "project",
+  "smart-factories": "project",
+  "analytics-ai-automation": "project",
+  "high-performance-computing": "project",
 };
 
 const variantLabel: Record<ModelVariant, string> = {
@@ -33,6 +33,7 @@ const variantLabel: Record<ModelVariant, string> = {
   factory: "Industrial site · LOD 300",
   terrain: "Terrain · DEM 0.5 m",
   racks: "Data hall · 6 racks",
+  project: "",
 };
 
 const ORANGE = "241,89,35";
@@ -101,6 +102,16 @@ function boxesFor(variant: ModelVariant): { boxes: Box[]; terrain: boolean } {
           h: 1.15,
           fh: 0.09,
         })),
+      };
+    case "project":
+      return {
+        terrain: false,
+        boxes: [
+          { x: -0.72, z: 0.05, w: 0.42, d: 0.42, h: 0.45, fh: 0.12 },
+          { x: -0.24, z: -0.08, w: 0.42, d: 0.42, h: 0.82, fh: 0.12 },
+          { x: 0.24, z: 0.08, w: 0.42, d: 0.42, h: 1.2, fh: 0.12 },
+          { x: 0.72, z: -0.05, w: 0.42, d: 0.42, h: 1.58, fh: 0.12 },
+        ],
       };
     case "terrain":
       return {
@@ -418,7 +429,10 @@ export function RealityModel({ slug, tags }: { slug: string; tags: string[] }) {
         lastHud = now;
         if (hudPct.current)
           hudPct.current.textContent = String(Math.round((captured / n) * 100)).padStart(3, "0");
-        if (hudPts.current) hudPts.current.textContent = (captured * 1240).toLocaleString("en-US");
+        if (hudPts.current)
+          hudPts.current.textContent = Math.round((captured / n) * 20_000_000).toLocaleString(
+            "en-US",
+          );
       }
     };
 
@@ -465,9 +479,11 @@ export function RealityModel({ slug, tags }: { slug: string; tags: string[] }) {
         <span className="pulse-soft h-1.5 w-1.5 rounded-full bg-brand" />
         Live · Reality model
       </div>
-      <div className="label absolute right-3 top-3 text-right text-[10px] text-slate-grey">
-        {variantLabel[variant]}
-      </div>
+      {variantLabel[variant] && (
+        <div className="label absolute right-3 top-3 text-right text-[10px] text-slate-grey">
+          {variantLabel[variant]}
+        </div>
+      )}
       <div className="label absolute bottom-3 left-3 right-3 flex items-end justify-between text-[10px] text-slate-grey">
         <span>
           Scan{" "}

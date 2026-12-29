@@ -50,6 +50,7 @@ function SolutionPage() {
           </span>
         }
         title={s.h1}
+        titleClassName={s.slug === "strategic-advisory" ? "lg:text-[clamp(3rem,3.45vw,4rem)]" : ""}
         text={s.intro}
         aside={<RealityModel slug={s.slug} tags={s.cards.map((c) => c.t)} />}
       >
@@ -89,6 +90,7 @@ function SolutionPage() {
               </span>
               <p className="type-h3 mt-6 text-white">{s.title}</p>
               <DiamondAccent className="mt-6" />
+              {s.sectionTag && <p className="type-body mt-6 max-w-sm">{s.sectionTag}</p>}
             </div>
           </div>
           <ol className="tile-grid content-start lg:col-span-8">
@@ -106,6 +108,12 @@ function SolutionPage() {
               </li>
             ))}
           </ol>
+          {s.closingStatement && (
+            <div className="mt-12 lg:col-span-12">
+              <h2 className="type-h3">Closing statement</h2>
+              <p className="type-body-lg mt-4 max-w-5xl">{s.closingStatement}</p>
+            </div>
+          )}
         </div>
       </section>
 

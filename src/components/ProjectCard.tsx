@@ -30,14 +30,14 @@ const projectImages: Record<string, string> = {
   "DIFC Living & Innovation Two (CP-02)": difc,
 };
 
-export const imgFor = (p: Project) => projectImages[p.name] ?? hero;
+export const imgFor = (p: Project) => projectImages[p?.name] ?? hero;
 
 function ProjectImage({ p }: { p: Project }) {
   return (
     <div className="relative aspect-[16/10] overflow-hidden border-b-[3px] border-brand bg-night">
       <img
         src={imgFor(p)}
-        alt={p.name}
+        alt={p?.name}
         loading="lazy"
         width={1200}
         height={800}
@@ -54,24 +54,31 @@ function ProjectImage({ p }: { p: Project }) {
 // Full card for /our-work; `compact` shows image, name and outcome only (Home).
 export function ProjectCard({ p, compact }: { p: Project; compact?: boolean }) {
   const meta = [
-    ["Client", p.client],
-    ["Location", p.location],
-    ...(p.scale !== "–" ? [["Scale", p.scale]] : []),
+    ["Client", p?.client],
+    ["Location", p?.location],
+    ...(p?.sector ? [["Sector", p.sector]] : []),
+    ...(p?.scale !== "–" ? [["Scale", p?.scale]] : []),
   ];
   return (
     <article className="group flex h-full flex-col border border-line bg-panel transition-colors duration-300 hover:border-brand/60">
       <ProjectImage p={p} />
       <div className="flex flex-1 flex-col p-6 md:p-7">
         {!compact && <p className="label text-brand">{p.service}</p>}
-        <h3 className={`type-h4 ${compact ? "" : "mt-3"}`}>{p.name}</h3>
+        <h3 className={`type-h4 ${compact ? "" : "mt-3"}`}>{p?.name}</h3>
         {compact ? (
           <p className="type-small mt-4 flex gap-3 text-steel">
             <Diamond className="mt-1 h-2.5 w-2.5 text-brand" />
-            {p.outcome}
+            {p?.outcome}
           </p>
         ) : (
           <>
-            <p className="type-small mt-2 text-steel">{p.desc}</p>
+            <p className="type-small mt-2 text-steel">{p?.desc}</p>
+            {p?.scope && (
+              <div className="mt-4">
+                <p className="label text-[11px] text-slate-grey">Scope</p>
+                <p className="type-small mt-1 text-steel">{p.scope}</p>
+              </div>
+            )}
             <dl className="mt-5 grid gap-2 border-t border-line pt-4 text-[13px] leading-snug">
               {meta.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3">
@@ -83,7 +90,7 @@ export function ProjectCard({ p, compact }: { p: Project; compact?: boolean }) {
             <div className="mt-auto pt-6">
               <p className="flex gap-3 border border-line bg-night px-4 py-3.5 text-sm leading-relaxed text-mist">
                 <Diamond className="mt-1.5 h-2.5 w-2.5 text-brand" />
-                {p.outcome}
+                {p?.outcome}
               </p>
             </div>
           </>

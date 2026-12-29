@@ -54,7 +54,7 @@ export const home = {
     button: "View All Projects",
     names: [
       "Fakeeh University Hospital",
-      "Olaya Towers",
+      "Al Wasl Tower – Public Areas",
       "Sharjah International Airport Expansion",
     ],
   },
@@ -98,6 +98,8 @@ export type Solution = {
   metaTitle: string;
   metaDescription: string;
   intro: string;
+  sectionTag?: string;
+  closingStatement?: string;
   cards: { t: string; d: string }[];
   related: string[];
   button?: string;
@@ -142,7 +144,10 @@ export const solutions: Solution[] = [
         d: "Execution plans, standards and ISO 19650-aligned workflows.",
       },
       { t: "Modeling & Coordination", d: "Multidisciplinary models with clash detection." },
-      { t: "Shop Drawings", d: "Construction-ready drawings and deliverables." },
+      {
+        t: "Shop Drawings and As-built Drawings",
+        d: "Construction-ready drawings and deliverables.",
+      },
       { t: "BIM Quality Control", d: "Model audits and handover-ready data." },
     ],
     related: ["reality-capture", "digital-twins"],
@@ -156,7 +161,9 @@ export const solutions: Solution[] = [
     metaDescription:
       "Laser scanning and Scan-to-BIM that turn existing facilities into accurate models and asset data.",
     intro:
-      "Reality capture turns existing facilities into accurate digital models and asset data, in the building, on the ground, in the air and on the water.",
+      "Bridging the physical and digital worlds through high-precision reality capture and intelligent asset information.",
+    sectionTag:
+      "From complex facilities and urban landscapes to aerial and marine environments, we deliver comprehensive reality capture solutions by combining our in-house expertise, advanced technologies and a network of specialized technology partners.",
     cards: [
       { t: "Laser Scanning & LiDAR", d: "High-accuracy capture of buildings and infrastructure." },
       { t: "Scan-to-BIM", d: "Point clouds converted into as-built models." },
@@ -223,18 +230,24 @@ export const solutions: Solution[] = [
       "Connecting BIM, GIS, PMIS, ERP, CAFM, BMS, and IoT so information is created once and used everywhere.",
     intro:
       "Most organizations already own the systems; they just don’t talk to each other. We connect them so information is created once and used everywhere.",
+    closingStatement:
+      "Beyond connecting systems, we create intelligent digital ecosystems where information flows seamlessly across the asset lifecycle, enabling automation, advanced analytics and AI-driven decision-making.",
     cards: [
       {
-        t: "Design & Spatial",
-        d: "Building Information Modeling (BIM) and Geographic Information Systems (GIS).",
+        t: "Design & Spatial Integration",
+        d: "Connecting BIM, GIS and Common Data Environments (CDE) to enable coordinated engineering workflows and seamless exchange of spatial and asset information.",
       },
       {
-        t: "Project & Enterprise",
-        d: "Project platforms, Enterprise Resource Planning (ERP) and business intelligence.",
+        t: "Project & Enterprise Integration",
+        d: "Integrating PMIS, ERP, scheduling and cost management platforms to connect engineering deliverables with project performance, financial controls and business processes.",
       },
       {
-        t: "Operations & Field",
-        d: "Facility management, Building Management Systems (BMS) and Internet of Things (IoT) sensors.",
+        t: "Operational & IoT Integration",
+        d: "Connecting asset management platforms, CAFM, Building Management Systems (BMS) and IoT devices to enable real-time visibility and data-driven facility operations.",
+      },
+      {
+        t: "Data Orchestration & Automation",
+        d: "Developing API-based integrations, automated data pipelines and standardized information workflows to ensure reliable, consistent and scalable data exchange across platforms.",
       },
     ],
     related: ["digital-twins", "strategic-advisory"],
@@ -268,12 +281,26 @@ export const solutions: Solution[] = [
     metaDescription:
       "Digital handover and a cloud-based facility management platform that turn reliable asset data into lower operating costs.",
     intro:
-      "Smarter operations start with reliable asset data. We carry it into the systems operators use every day, through a cloud-based facility management and maintenance platform.",
+      "We empower asset owners and facility operators through advanced Computer-Aided Facility Management (CAFM) solutions that centralize asset information, streamline maintenance operations and optimize facility performance. Our solutions connect engineering data with operational workflows to maximize asset value throughout its lifecycle.",
+    closingStatement:
+      "Through advanced CAFM technologies and specialized solution partners, we help organizations transition from reactive facility management to proactive, data-driven asset management and lifecycle optimization.",
     cards: [
-      { t: "Digital Handover", d: "Verified asset data from construction into operations." },
-      { t: "Implementation", d: "Registers, maintenance plans and workflows set up." },
-      { t: "Integration", d: "Connected with models, digital twins and building systems." },
-      { t: "Training & Support", d: "Facility teams enabled over time." },
+      {
+        t: "Digital Handover & Asset Information",
+        d: "Transforming BIM models, as-built documentation and equipment information into verified, structured asset registers ready for CAFM implementation.",
+      },
+      {
+        t: "CAFM Implementation & Configuration",
+        d: "Deploying and configuring CAFM platforms for asset tracking, preventive and corrective maintenance, work order management, space management and service delivery.",
+      },
+      {
+        t: "Connected Asset Management",
+        d: "Integrating CAFM platforms with BIM, digital twins, BMS, ERP and IoT systems to provide a unified view of asset conditions and operational performance.",
+      },
+      {
+        t: "Operational Intelligence & Optimization",
+        d: "Leveraging asset health assessments, performance analytics, predictive maintenance and lifecycle cost analysis to improve reliability, reduce downtime and optimize operational expenditure.",
+      },
     ],
     related: ["digital-twins", "reality-capture"],
   },
@@ -393,20 +420,20 @@ export const leadership = {
   heading: "Leadership",
   people: [
     {
-      name: "Dr. Mousalam Alabdulrazzak",
-      bio: "A UAE-based founder and executive focused on future cities and modern construction, bringing doctoral-level expertise to how the region plans, builds and operates its built environment.",
+      name: "Mousalam Alabdulrazzak, PhD",
+      // bio: "A UAE-based founder and executive focused on future cities and modern construction, bringing doctoral-level expertise to how the region plans, builds and operates its built environment.",
       img: "/leadership/mousalam-alabdulrazzak.jpg",
       linkedin: "https://www.linkedin.com/in/mousalam-alabdulrazzak-phd-922050a/",
     },
     {
       name: "Muhammad Jabakhanji",
-      bio: "Helping built asset owners digitize and optimize. Muhammad leads Concerted Solutions from the UAE, bringing digital engineering and technology to assets across their lifecycle. Stanford University alumnus.",
+      // bio: "Helping built asset owners digitize and optimize. Muhammad leads Concerted Solutions from the UAE, bringing digital engineering and technology to assets across their lifecycle. Stanford University alumnus.",
       img: "/leadership/muhammad-jabakhanji.jpg",
       linkedin: "https://www.linkedin.com/in/muhammadjabakhanji/",
     },
     {
       name: "Diana Al Skaff",
-      bio: "Based in Saudi Arabia, Diana advises on BIM and Virtual Design & Construction, with services spanning engineering design, project management and corporate training.",
+      // bio: "Based in Saudi Arabia, Diana advises on BIM and Virtual Design & Construction, with services spanning engineering design, project management and corporate training.",
       img: "/leadership/diana-al-skaff.jpg",
       linkedin: "https://www.linkedin.com/in/diana-al-skaff-8019b81b0/",
     },
@@ -513,7 +540,7 @@ export const industriesPage = {
   heading: "Industries we serve",
   subline: "Complex assets, connected across sectors.",
   intro:
-    "Every sector has its own project and operational demands. We apply the same connected approach (digitize, integrate, operate, optimize) to the assets that matter most in each.",
+    "We deliver integrated digital engineering solutions tailored to the unique challenges of each industry, enhancing project delivery, operational efficiency and asset performance throughout the lifecycle.",
   button: "Talk to Our Team",
 };
 
@@ -566,11 +593,11 @@ export const projectsPage = {
 
 export const projectFilters = [
   "All",
-  "Digital Engineering & BIM",
+  // "Digital Engineering",
   "Reality Capture",
   "Digital Twins & Asset Management",
   "Strategic Advisory",
-  "Project, Cost & Information Management",
+  // "Project, Cost & Information Management",
 ];
 
 export type Project = {
@@ -580,6 +607,8 @@ export type Project = {
   location: string;
   scale: string;
   service: string;
+  sector?: string;
+  scope?: string;
   outcome: string;
 };
 
@@ -650,34 +679,34 @@ export const projects: Project[] = [
     outcome:
       "Full control of hospital maintenance, with Building Management System (BMS) data driving predictive maintenance.",
   },
-  {
-    name: "Parsons – Cost Estimating Platform",
-    desc: "Enterprise platform rolled out across three countries",
-    client: "Parsons",
-    location: "UAE, Qatar and Saudi Arabia",
-    scale: "Enterprise server · 3-country rollout",
-    service: "Project, Cost & Information Management",
-    outcome: "One shared estimating environment across regional offices.",
-  },
-  {
-    name: "Olaya Towers",
-    desc: "Data-rich as-built BIM for an operational office complex",
-    client: "Osool Integrated Real Estate Company (with Saudi-NMG)",
-    location: "Riyadh, Saudi Arabia",
-    scale: "Approx. 237,000 m² · two 38-storey towers",
-    service: "Digital Engineering & BIM",
-    outcome:
-      "A facility-management-ready model with COBie data, dashboards and automated fire-code checks.",
-  },
-  {
-    name: "Granada Business Park",
-    desc: "Information-rich BIM for a complete business park",
-    client: "Osool Integrated Real Estate Company (with Saudi-NMG)",
-    location: "Riyadh, Saudi Arabia",
-    scale: "Approx. 214,000 m² · 10 towers and townhouses",
-    service: "Digital Engineering & BIM",
-    outcome: "A coordinated digital record structured for facilities management.",
-  },
+  // {
+  //   name: "Parsons – Cost Estimating Platform",
+  //   desc: "Enterprise platform rolled out across three countries",
+  //   client: "Parsons",
+  //   location: "UAE, Qatar and Saudi Arabia",
+  //   scale: "Enterprise server · 3-country rollout",
+  //   service: "Project, Cost & Information Management",
+  //   outcome: "One shared estimating environment across regional offices.",
+  // },
+  // {
+  //   name: "Olaya Towers",
+  //   desc: "Data-rich as-built BIM for an operational office complex",
+  //   client: "Osool Integrated Real Estate Company (with Saudi-NMG)",
+  //   location: "Riyadh, Saudi Arabia",
+  //   scale: "Approx. 237,000 m² · two 38-storey towers",
+  //   service: "Digital Engineering & BIM",
+  //   outcome:
+  //     "A facility-management-ready model with COBie data, dashboards and automated fire-code checks.",
+  // },
+  // {
+  //   name: "Granada Business Park",
+  //   desc: "Information-rich BIM for a complete business park",
+  //   client: "Osool Integrated Real Estate Company (with Saudi-NMG)",
+  //   location: "Riyadh, Saudi Arabia",
+  //   scale: "Approx. 214,000 m² · 10 towers and townhouses",
+  //   service: "Digital Engineering & BIM",
+  //   outcome: "A coordinated digital record structured for facilities management.",
+  // },
   {
     name: "Uptown Dubai – Towers 3 & 4",
     desc: "Construction BIM for two office towers and podium",
@@ -695,6 +724,19 @@ export const projects: Project[] = [
     scale: "Approx. 76,000 m² · 38 storeys, 174 apartments",
     service: "Digital Engineering & BIM",
     outcome: "Construction-ready information for every discipline, through to as-built handover.",
+  },
+  {
+    name: "Al Wasl Tower – Public Areas",
+    desc: "Interior design BIM and shop drawings for a landmark Dubai tower",
+    client: "Depa Interiors",
+    location: "Dubai, UAE",
+    scale: "–",
+    service: "Digital Engineering & BIM",
+    sector: "Hospitality & mixed-use",
+    scope:
+      "The interior design models for the public areas (Basement 2, Levels 00–02, 11 and 12) were developed from LOD 300 to LOD 400 and coordinated with the structural, architectural, MEP and façade models. The shop drawings were then extracted from the coordinated model, with a BIM coordinator supporting the site.",
+    outcome:
+      "Coordinated interior design shop drawings, produced from one model and taken through the contractor's and consultant's approvals.",
   },
 ];
 
