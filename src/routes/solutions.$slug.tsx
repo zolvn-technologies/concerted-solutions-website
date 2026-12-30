@@ -11,7 +11,7 @@ import {
   pad,
   solutionIcons,
 } from "@/components/site";
-import { RealityModel } from "@/components/reality-model";
+import { SolutionAnimation } from "@/components/solution-animation";
 import { getSolution, pageMeta, solutions, solutionsPage } from "@/lib/content";
 
 export const Route = createFileRoute("/solutions/$slug")({
@@ -52,7 +52,7 @@ function SolutionPage() {
         title={s.h1}
         titleClassName={s.slug === "strategic-advisory" ? "lg:text-[clamp(3rem,3.45vw,4rem)]" : ""}
         text={s.intro}
-        aside={<RealityModel slug={s.slug} tags={s.cards.map((c) => c.t)} />}
+        aside={<SolutionAnimation slug={s.slug} title={s.title} />}
       >
         <CTA to="/contact" className="w-full sm:w-auto">
           {button}

@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClosingBand, PageHero, SolutionCard, Timeline } from "@/components/site";
+import { SolutionAnimation } from "@/components/solution-animation";
+import { SolutionsAnimationGallery } from "@/components/solutions-animation-gallery";
 import { lifecycle, pageMeta, solutions, solutionsPage } from "@/lib/content";
 
 export const Route = createFileRoute("/solutions/")({
@@ -14,7 +16,15 @@ function Solutions() {
         eyebrow={solutionsPage.eyebrow}
         title={solutionsPage.heading}
         text={solutionsPage.text}
+        aside={<SolutionAnimation slug={solutions[0]!.slug} title={solutions[0]!.title} />}
+        asideOnMobile
       />
+
+      <section className="border-b border-line bg-panel">
+        <div className="shell section-compact">
+          <SolutionsAnimationGallery />
+        </div>
+      </section>
 
       {/* Solution cards */}
       <section className="bg-night">

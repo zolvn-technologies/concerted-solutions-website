@@ -90,42 +90,24 @@ function Home() {
           </div>
         </div>
 
-        {/* Lifecycle ticker */}
-        {/* <div className="overflow-hidden border-y border-line bg-panel">
-          <div aria-hidden className="hero-marquee flex w-max">
-            {[0, 1].map((k) => (
-              <ul key={k} className="flex shrink-0">
-                {[...lifecycle, ...lifecycle].map((l, i) => (
-                  <li
-                    key={i}
-                    className="label flex items-center gap-8 py-5 pl-8 text-[13px] tracking-[0.25em] text-mist"
-                  >
-                    {l}
-                    <Diamond className="h-2.5 w-2.5 text-brand" />
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-          <p className="sr-only">{lifecycle.join(", ")}</p>
-        </div> */}
+
              {/* 6. Our Clients */}
-      <section className=" bg-night">
+      <section className=" bg-night py-16">
         <div className="shell  pb-8">
-          {/* <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <Heading eyebrow={about.clients.eyebrow} title={about.clients.heading} />
+              <Heading as='h3' eyebrow="" title="Our Clients" />
             </div>
-            <p className="type-body-lg lg:col-span-5">{about.clients.text}</p>
-          </div> */}
+            {/* <p className="type-body-lg lg:col-span-5">{about.clients.text}</p> */}
+          </div>
         </div>
         <LogoMarquee items={clientLogos} label={about.clients.eyebrow} />
       </section>
 
       {/* 7. Partners & Platforms */}
-      <section className=" bg-night">
+      <section className=" bg-night py-16">
         <div className="shell  pb-8">
-          {/* <Heading eyebrow={technologyPage.subline} title={technologyPage.heading} /> */}
+          <Heading as='h3' eyebrow="" title="Our Partners & Platforms" />
         </div>
         <LogoMarquee items={technologies} label={technologyPage.heading} reverse />
       </section>

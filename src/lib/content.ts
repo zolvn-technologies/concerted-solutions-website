@@ -604,9 +604,14 @@ export type Project = {
   name: string;
   desc: string;
   client: string;
+  project?: string;
+  consultant?: string;
+  consultants?: string;
+  contractor?: string;
   location: string;
   scale: string;
   service: string;
+  services?: string;
   sector?: string;
   scope?: string;
   outcome: string;
@@ -620,6 +625,7 @@ export const projects: Project[] = [
     location: "Dubai Silicon Oasis, UAE",
     scale: "Approx. 93,000 m² · 350 beds",
     service: "Digital Twins & Asset Management",
+    scope:"A verified digital twin from laser scans and as-built drawings, covering every discipline, with a coded asset and space register.",
     outcome:
       "One trusted source of asset data, integrated with the hospital’s Computer-Aided Facility Management (CAFM) system from day one.",
   },
@@ -630,6 +636,7 @@ export const projects: Project[] = [
     location: "Makkah, Saudi Arabia",
     scale: "–",
     service: "Reality Capture",
+    scope:"Compared registered laser scans of the buildings and infrastructure with the LOD 300/400 model, measuring where each element was designed and where it was built.",
     outcome:
       "A web-based report of every out-of-tolerance deviation for evidence-based quality control.",
   },
@@ -640,6 +647,7 @@ export const projects: Project[] = [
     location: "Sharjah, UAE",
     scale: "New terminal · 17.5 million passengers a year",
     service: "Strategic Advisory",
+        scope:"Mapped the digital roadmap as the authority’s digital representative: workshops, digital goals, BIM requirements and guidelines.",
     outcome: "One agreed digital direction from design through to airport operations.",
   },
   // {
@@ -655,18 +663,24 @@ export const projects: Project[] = [
     name: "Abu Dhabi & Al Ain Schools",
     desc: "As-built survey of 11 operating schools",
     client: "Provis (Aldar)",
+    consultant: "Bainona Engineering Consultancy",
     location: "Abu Dhabi and Al Ain, UAE",
     scale: "11 schools · approx. 150,000 m²",
     service: "Reality Capture",
+    scope:
+      "Laser scanning of internal areas, exposed MEP and external areas, delivered as as-built architectural, MEP and structural drawings.",
     outcome: "An accurate base for the refurbishment design of every school.",
   },
   {
     name: "Abu Dhabi City Municipality – Public Markets",
     desc: "Condition assessment of the city’s public markets",
     client: "Abu Dhabi City Municipality",
+    consultant: "Knight Frank",
     location: "Abu Dhabi, UAE",
     scale: "Approx. 200,000 m² · 10 market sites",
     service: "Reality Capture",
+    scope:
+      "Scanning, as-built models of the market buildings and site infrastructure, and structural and MEP condition assessments, with two inspectors on site for eight months.",
     outcome: "A geo-referenced asset register with condition scores and remedial priorities.",
   },
   {
@@ -676,6 +690,7 @@ export const projects: Project[] = [
     location: "Riyadh, Saudi Arabia",
     scale: "Approx. 94,000 m² · 350 beds",
     service: "Digital Twins & Asset Management",
+    scope:"A CAFM and maintenance platform covering asset data, maintenance workflows, energy monitoring and BMS integration.",
     outcome:
       "Full control of hospital maintenance, with Building Management System (BMS) data driving predictive maintenance.",
   },
@@ -713,7 +728,8 @@ export const projects: Project[] = [
     client: "DMCC Properties",
     location: "Uptown Dubai, UAE",
     scale: "Approx. 181,000 m² · 2 towers and podium",
-    service: "Digital Engineering & BIM",
+    service: "Digital Engineering ",
+    scope:"Architecture, structure, interiors and landscape to LOD 400, around 1,000 shop drawings and an on-site BIM team.",
     outcome: "One coordinated model from shop drawings to as-built.",
   },
   {
@@ -722,7 +738,8 @@ export const projects: Project[] = [
     client: "DIFC",
     location: "DIFC, Dubai, UAE",
     scale: "Approx. 76,000 m² · 38 storeys, 174 apartments",
-    service: "Digital Engineering & BIM",
+    service: "Digital Engineering ",
+    scope:"All disciplines modelled to LOD 400, with shop drawings extracted from the coordinated models.",
     outcome: "Construction-ready information for every discipline, through to as-built handover.",
   },
   {
@@ -731,12 +748,73 @@ export const projects: Project[] = [
     client: "Depa Interiors",
     location: "Dubai, UAE",
     scale: "–",
-    service: "Digital Engineering & BIM",
+    service: "Digital Engineering ",
     sector: "Hospitality & mixed-use",
     scope:
       "The interior design models for the public areas (Basement 2, Levels 00–02, 11 and 12) were developed from LOD 300 to LOD 400 and coordinated with the structural, architectural, MEP and façade models. The shop drawings were then extracted from the coordinated model, with a BIM coordinator supporting the site.",
     outcome:
       "Coordinated interior design shop drawings, produced from one model and taken through the contractor's and consultant's approvals.",
+  },
+  {
+    name: "Boutique Group Palaces",
+    desc: "Scan-to-BIM for historic royal palaces",
+    client: "Boutique Group",
+    consultant: "JLL",
+    location: "Riyadh, Jeddah and Makkah, KSA",
+    scale: "Approx. 46,000 m² · 4 historic palaces",
+    service: "Digital Engineering",
+    sector: "Heritage & hospitality",
+    scope:
+      "All disciplines, FF&E and landscape modelled to LOD 400 from laser scans, with as-built drawings extracted.",
+    outcome: "Accurate digital records ready for restoration and future use.",
+  },
+  {
+    name: "Hamat Holding",
+    desc: "Automated drawing production for a retail developer",
+    client: "Hamat Holding",
+    project: "Masar, Makkah",
+    location: "Makkah, Saudi Arabia",
+    scale: "Configurable tool, reusable across projects",
+    service: "Digital Engineering",
+    services:
+      "Workflow automation · Custom software development · Training · Deployment support",
+    sector: "Retail & commercial real estate",
+    scope:
+      "Developed a tool that reads every space in the digital model, creates the related plans, elevations, sections and 3D views, and places them on formatted, numbered sheets.",
+    outcome:
+      "Consistent space-by-space drawing sets with less manual work, and a configurable tool that can be reused on other projects.",
+  },
+  {
+    name: "The Sustainable City – Yas Island",
+    desc: "Digital engineering management for a sustainable residential community",
+    client: "Diamond Developers",
+    consultants: "ACE International · Al Ajami",
+    location: "Yas Island, Abu Dhabi, UAE",
+    scale: "Approx. 39.7 hectares · 864 homes · 4,000+ residents",
+    service: "Digital Engineering",
+    services:
+      "Digital engineering execution plan · Digital engineering management · Clash detection · LOD 300 landscape model",
+    sector: "Residential & mixed-use community",
+    scope:
+      "Acted as the developer’s digital engineering manager during design: prepared the execution plan, checked and federated the consultants’ models, and modelled the masterplan landscape.",
+    outcome:
+      "One coordinated digital engineering process across infrastructure, buildings and landscape, aligned with ISO 19650.",
+  },
+  {
+    name: "Center of Curiosity",
+    desc: "Interiors digital engineering and laser scanning for an immersive art destination",
+    client: "International Décor Co. (IDC)",
+    contractor: "ALEC",
+    location: "Saadiyat Island, Abu Dhabi, UAE",
+    scale: "Approx. 5,900 m² · 17 exhibit areas · 174 shop drawings",
+    service: "Digital Engineering",
+    services:
+      "Interiors digital engineering · LOD 400 modelling · Shop drawings · 3D laser scanning · As-built drawings",
+    sector: "Culture & entertainment",
+    scope:
+      "Developed the exhibit interiors from LOD 300 to LOD 400 and extracted shop drawings. Scanned the free-form walls and floors at successive construction stages.",
+    outcome:
+      "Construction-ready information for complex organic forms, with scans and drawings recording them as built.",
   },
 ];
 
