@@ -91,26 +91,7 @@ function Home() {
         </div>
 
 
-             {/* 6. Our Clients */}
-      <section className=" bg-night py-16">
-        <div className="shell  pb-8">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <Heading as='h3' eyebrow="" title="Our Clients" />
-            </div>
-            {/* <p className="type-body-lg lg:col-span-5">{about.clients.text}</p> */}
-          </div>
-        </div>
-        <LogoMarquee items={clientLogos} label={about.clients.eyebrow} />
-      </section>
-
-      {/* 7. Partners & Platforms */}
-      <section className=" bg-night py-16">
-        <div className="shell  pb-8">
-          <Heading as='h3' eyebrow="" title="Our Partners & Platforms" />
-        </div>
-        <LogoMarquee items={technologies} label={technologyPage.heading} reverse />
-      </section>
+  
       </section>
 
       {/* 2. Introduction */}
@@ -185,6 +166,27 @@ function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+                 {/* 6. Our Clients */}
+      <section className=" bg-night py-16">
+        <div className="shell  pb-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Heading as='h3' eyebrow="" title="Our Clients" />
+            </div>
+            {/* <p className="type-body-lg lg:col-span-5">{about.clients.text}</p> */}
+          </div>
+        </div>
+        <LogoMarquee items={clientLogos} label={about.clients.eyebrow} />
+      </section>
+
+      {/* 7. Partners & Platforms */}
+      <section className=" bg-night py-16">
+        <div className="shell  pb-8">
+          <Heading as='h3' eyebrow="" title="Our Partners & Platforms" />
+        </div>
+        <LogoMarquee items={technologies} label={technologyPage.heading} reverse />
       </section>
 
       {/* 6. Our Clients */}

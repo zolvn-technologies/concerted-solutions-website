@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { CTA, Diamond, Heading, PageHero, Timeline, pad } from "@/components/site";
+import { CTA, Diamond, Heading, PageHero, pad } from "@/components/site";
 import { assetTimeline, deliver, deliverSteps, pageMeta } from "@/lib/content";
 
 export const Route = createFileRoute("/approach")({
@@ -53,7 +53,16 @@ function HowWeDeliver() {
       <section className="border-y border-line bg-panel">
         <div className="shell section">
           <Heading title={deliver.timelineHeading} />
-          <Timeline className="mt-14 lg:mt-18" items={assetTimeline.map((name) => ({ name }))} />
+          <ol className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-4 md:gap-4 lg:mt-18">
+            {assetTimeline.map((name, i) => (
+              <li key={name} className="min-h-32 border border-line bg-night p-4 md:p-5">
+                <span className="label text-brand">{pad(i + 1)}</span>
+                <p className="mt-4 max-w-[12ch] font-display text-sm font-bold uppercase leading-snug tracking-wide text-white md:mt-6 md:text-base">
+                  {name}
+                </p>
+              </li>
+            ))}
+          </ol>
 
           {/* Timeline summary + next step */}
           <div className="relative mt-16 border border-line bg-night">
